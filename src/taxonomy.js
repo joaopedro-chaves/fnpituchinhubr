@@ -183,6 +183,22 @@ export const THEME = {
         lowFidelityBg: '#32c794',
         exportLabel: 'AMALDIÇOADO',
     },
+    'Infinitos': {
+        order: 14,
+        slug: 'infinitos',
+        gradient: ['#0891b2', '#4c1d95'],
+        displayGradient: ['#06b6d4', '#3b82f6', '#5b21b6'],
+        lowFidelityBg: '#06b6d4',
+        exportLabel: 'INFINITOS',
+    },
+    'Evento': {
+        order: 15,
+        slug: 'evento',
+        gradient: ['#9333ea', '#3b0764'],
+        displayGradient: ['#a855f7', '#6b21a8', '#3b0764'],
+        lowFidelityBg: '#a855f7',
+        exportLabel: 'EVENTO',
+    },
 };
 
 const byOrder = table =>

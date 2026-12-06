@@ -185,7 +185,7 @@ describe('contagens e temas', () => {
                 { season: 'none' },
             ])
         ).toEqual(['C7T3', 'C7T4', 'C7T5', 'C7T6', 'C7T10']);
-        expect(getActiveSeasons(baseSprites)).toEqual(['C7T3', 'C7T4', 'C7T5']);
+        expect(getActiveSeasons(baseSprites)).toEqual(['C7T3', 'C7T4', 'C7T5', 'C8T1']);
     });
 
     it('getCardStyleVars deriva tokens de cor da fonte única sem divergência no modo simples', () => {

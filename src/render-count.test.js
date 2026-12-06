@@ -9,6 +9,7 @@ import {
     PRIORITY_CARDS,
 } from './pages/CatalogPage.jsx';
 import { getSpriteImageUrl } from './assets/spriteImages.js';
+import { baseSprites } from './data/sprites-data.js';
 
 /** @param {ParentNode} root @param {string} selector */
 function mustQuery(root, selector) {
@@ -357,15 +358,20 @@ describe('Otimizações de renderização, carregamento e acessibilidade', () =>
     });
 
     it('exibe card-badge new-badge "NOVO" para novas adições e cede lugar a COLETADO / DOMINADO', async () => {
+        const newSprite = baseSprites.find(s => s.isNew && !s.unreleased);
+        expect(newSprite).toBeTruthy();
+        if (!newSprite) return;
+
         const { container } = render(createElement(CatalogPage));
         const searchInput = mustQuery(container, '#searchInput');
-        fireEvent.change(searchInput, { target: { value: 'Ponto Zé' } });
+        fireEvent.change(searchInput, { target: { value: newSprite.name } });
 
+        const selector = `.card[data-id="${newSprite.id}"]`;
         await waitFor(() => {
-            expect(container.querySelector('.card[data-id="zee_basic"]')).not.toBeNull();
+            expect(container.querySelector(selector)).not.toBeNull();
         });
 
-        const card = mustQuery(container, '.card[data-id="zee_basic"]');
+        const card = mustQuery(container, selector);
         const primaryBtn = mustQuery(card, '.card-primary');
 
         // Estado inicial novo e não coletado
@@ -390,6 +396,12 @@ describe('Otimizações de renderização, carregamento e acessibilidade', () =>
     });
 
     it('filtra apenas os novos elementais ao selecionar "Novos" no filtro de Tipos', async () => {
+        const expectedNewCount = Math.min(
+            baseSprites.filter(s => s.isNew && !s.unreleased).length,
+            INITIAL_BATCH_SIZE
+        );
+        expect(expectedNewCount).toBeGreaterThan(0);
+
         const { container } = render(createElement(CatalogPage));
         const trigger = mustQuery(container, '#themeFilterMenuTrigger');
         fireEvent.click(trigger);
@@ -402,7 +414,7 @@ describe('Otimizações de renderização, carregamento e acessibilidade', () =>
 
         await waitFor(() => {
             const visibleCards = container.querySelectorAll('.card[data-id]');
-            expect(visibleCards.length).toBe(13);
+            expect(visibleCards.length).toBe(expectedNewCount);
             visibleCards.forEach(cardEl => {
                 expect(cardEl.querySelector('.card-badge.new-badge')?.textContent).toBe('NOVO');
             });

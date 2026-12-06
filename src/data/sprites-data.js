@@ -396,20 +396,53 @@ export const baseSprites = [
 
     { id: "feedjet_basic", name: "Caracol Telepático", theme: "Básico", rarity: "Mítico", unreleased: false, season: "C7T5" },
 
-    { id: "squiplash_basic", name: "Mô Lusco", theme: "Básico", rarity: "Épico", unreleased: false, isNew: true, season: "C7T5" },
-    { id: "squiplash_cursed", name: "Mô Lusco Amaldiçoado", theme: "Amaldiçoado", rarity: "Especial", unreleased: false, isNew: true, season: "C7T5" },
-    { id: "squiplash_jeweled", name: "Mô Lusco Valioso", theme: "Valioso", rarity: "Especial", unreleased: false, isNew: true, season: "C7T5" },
-    { id: "squiplash_gold", name: "Mô Lusco Dourado", theme: "Dourado", rarity: "Especial", unreleased: false, isNew: true, season: "C7T5" },
+    { id: "squiplash_basic", name: "Mô Lusco", theme: "Básico", rarity: "Épico", unreleased: false, season: "C7T5" },
+    { id: "squiplash_cursed", name: "Mô Lusco Amaldiçoado", theme: "Amaldiçoado", rarity: "Especial", unreleased: false, season: "C7T5" },
+    { id: "squiplash_jeweled", name: "Mô Lusco Valioso", theme: "Valioso", rarity: "Especial", unreleased: false, season: "C7T5" },
+    { id: "squiplash_gold", name: "Mô Lusco Dourado", theme: "Dourado", rarity: "Especial", unreleased: false, season: "C7T5" },
 
-    { id: "whitetiger_basic", name: "Oscar II", theme: "Básico", rarity: "Lendário", unreleased: false, isNew: true, season: "C7T5" },
-    { id: "whitetiger_cursed", name: "Oscar II Amaldiçoado", theme: "Amaldiçoado", rarity: "Especial", unreleased: false, isNew: true, season: "C7T5" },
-    { id: "whitetiger_jeweled", name: "Oscar II Valioso", theme: "Valioso", rarity: "Especial", unreleased: false, isNew: true, season: "C7T5" },
-    { id: "whitetiger_gold", name: "Oscar II Dourado", theme: "Dourado", rarity: "Especial", unreleased: false, isNew: true, season: "C7T5" },
+    { id: "whitetiger_basic", name: "Oscar II", theme: "Básico", rarity: "Lendário", unreleased: false, season: "C7T5" },
+    { id: "whitetiger_cursed", name: "Oscar II Amaldiçoado", theme: "Amaldiçoado", rarity: "Especial", unreleased: false, season: "C7T5" },
+    { id: "whitetiger_jeweled", name: "Oscar II Valioso", theme: "Valioso", rarity: "Especial", unreleased: false, season: "C7T5" },
+    { id: "whitetiger_gold", name: "Oscar II Dourado", theme: "Dourado", rarity: "Especial", unreleased: false, season: "C7T5" },
 
-    { id: "minimiku_basic", name: "Mini Miku", theme: "Básico", rarity: "Mítico", unreleased: false, isNew: true, season: "C7T5" },
-    { id: "minimiku_cursed", name: "Mini Miku Amaldiçoado", theme: "Amaldiçoado", rarity: "Especial", unreleased: false, isNew: true, season: "C7T5" },
-    { id: "minimiku_jeweled", name: "Mini Miku Valioso", theme: "Valioso", rarity: "Especial", unreleased: false, isNew: true, season: "C7T5" },
-    { id: "minimiku_gold", name: "Mini Miku Dourado", theme: "Dourado", rarity: "Especial", unreleased: false, isNew: true, season: "C7T5" },
+    { id: "minimiku_basic", name: "Mini Miku", theme: "Básico", rarity: "Mítico", unreleased: false, season: "C7T5" },
+    { id: "minimiku_cursed", name: "Mini Miku Amaldiçoado", theme: "Amaldiçoado", rarity: "Especial", unreleased: false, season: "C7T5" },
+    { id: "minimiku_jeweled", name: "Mini Miku Valioso", theme: "Valioso", rarity: "Especial", unreleased: false, season: "C7T5" },
+    { id: "minimiku_gold", name: "Mini Miku Dourado", theme: "Dourado", rarity: "Especial", unreleased: false, season: "C7T5" },
 
-    { id: "zee_basic", name: "Ponto Zé", theme: "Básico", rarity: "Mítico", unreleased: false, isNew: true, season: "C7T5" },
+    { id: "zee_basic", name: "Ponto Zé", theme: "Básico", rarity: "Mítico", unreleased: false, season: "C7T5" },
+
+    // ============================ C8T1 ============================ //
+
+    { id: "assassin_basic", name: "Sombrio", theme: "Básico", rarity: "Épico", unreleased: false, isNew: true, season: "C8T1" },
+    { id: "assassin_Infinite", name: "Sombrio Infinito", theme: "Infinitos", rarity: "Especial", unreleased: false, isNew: true, season: "C8T1" },
+
+    { id: "burdee_basic", name: "Passarinho", theme: "Básico", rarity: "Raro", unreleased: false, isNew: true, season: "C8T1" },
+    { id: "burdee_infinite", name: "Passarinho Infinito", theme: "Infinitos", rarity: "Especial", unreleased: false, isNew: true, season: "C8T1" },
+
+    { id: "commando_basic", name: "Guerrilheiro", theme: "Básico", rarity: "Raro", unreleased: false, isNew: true, season: "C8T1" },
+    { id: "commando_infinite", name: "Guerrilheiro Infinito", theme: "Infinitos", rarity: "Especial", unreleased: false, isNew: true, season: "C8T1" },
+
+    { id: "drstitch_basic", name: "Médico", theme: "Básico", rarity: "Épico", unreleased: false, isNew: true, season: "C8T1" },
+    { id: "drstitch_infinite", name: "Médico Infinito", theme: "Infinitos", rarity: "Especial", unreleased: false, isNew: true, season: "C8T1" },
+
+    { id: "durr_basic", name: "Durrby Burger", theme: "Básico", rarity: "Épico", unreleased: false, isNew: true, season: "C8T1" },
+    { id: "durr_infinite", name: "Durrby Burger Infinito", theme: "Infinitos", rarity: "Especial", unreleased: false, isNew: true, season: "C8T1" },
+
+    { id: "fin_basic", name: "Fin", theme: "Básico", rarity: "Raro", unreleased: false, isNew: true, season: "C8T1" },
+    { id: "fin_Infinite", name: "Fin Infinito", theme: "Infinitos", rarity: "Especial", unreleased: false, isNew: true, season: "C8T1" },
+
+    { id: "knight_basic", name: "Cavaleiro", theme: "Básico", rarity: "Lendário", unreleased: false, isNew: true, season: "C8T1" },
+    { id: "knight_infinite", name: "Cavaleiro Infinito", theme: "Infinitos", rarity: "Especial", unreleased: false, isNew: true, season: "C8T1" },
+
+    { id: "motorhead_basic", name: "Mecânico", theme: "Básico", rarity: "Raro", unreleased: false, isNew: true, season: "C8T1" },
+    { id: "motorhead_infinite", name: "Mecânico Infinito", theme: "Infinitos", rarity: "Especial", unreleased: false, isNew: true, season: "C8T1" },
+
+    { id: "nox_basic", name: "Nox", theme: "Básico", rarity: "Mítico", unreleased: false, isNew: true, season: "C8T1" },
+    { id: "nox_infinite", name: "Nox Infinito", theme: "Infinitos", rarity: "Especial", unreleased: false, isNew: true, season: "C8T1" },
+    { id: "nox_event_basic", name: "Nox (Sem Tempo)", theme: "Evento", rarity: "Especial", unreleased: false, isNew: true, season: "C8T1" },
+
+    { id: "owl_basic", name: "Sabichinho", theme: "Básico", rarity: "Lendário", unreleased: false, isNew: true, season: "C8T1" },
+    { id: "owl_infinite", name: "Sabichinho Infinito", theme: "Infinitos", rarity: "Especial", unreleased: false, isNew: true, season: "C8T1" },
 ];
