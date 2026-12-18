@@ -199,6 +199,14 @@ export const THEME = {
         lowFidelityBg: '#a855f7',
         exportLabel: 'EVENTO',
     },
+    'Congelado': {
+        order: 16,
+        slug: 'congelado',
+        gradient: ['#0ea5e9', '#0c4a6e'],
+        displayGradient: ['#7dd3fc', '#0284c7', '#0c4a6e'],
+        lowFidelityBg: '#38bdf8',
+        exportLabel: 'CONGELADO',
+    },
 };
 
 const byOrder = table =>

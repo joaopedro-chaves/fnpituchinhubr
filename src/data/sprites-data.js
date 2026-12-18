@@ -415,34 +415,60 @@ export const baseSprites = [
 
     // ============================ C8T1 ============================ //
 
-    { id: "assassin_basic", name: "Sombrio", theme: "Básico", rarity: "Épico", unreleased: false, isNew: true, season: "C8T1" },
+    { id: "assassin_basic", name: "Sombrio", theme: "Básico", rarity: "Lendário", unreleased: false, isNew: true, season: "C8T1" },
     { id: "assassin_Infinite", name: "Sombrio Infinito", theme: "Infinitos", rarity: "Especial", unreleased: false, isNew: true, season: "C8T1" },
+    { id: "assassin_frozen", name: "Sombrio Congelado", theme: "Congelado", rarity: "Especial", unreleased: true, season: "C8T1" },
 
-    { id: "burdee_basic", name: "Passarinho", theme: "Básico", rarity: "Raro", unreleased: false, isNew: true, season: "C8T1" },
-    { id: "burdee_infinite", name: "Passarinho Infinito", theme: "Infinitos", rarity: "Especial", unreleased: false, isNew: true, season: "C8T1" },
+    { id: "burdee_basic", name: "Piupiu", theme: "Básico", rarity: "Épico", unreleased: false, isNew: true, season: "C8T1" },
+    { id: "burdee_infinite", name: "Piupiu Infinito", theme: "Infinitos", rarity: "Especial", unreleased: false, isNew: true, season: "C8T1" },
+    { id: "burdee_frozen", name: "Piupiu Congelado", theme: "Congelado", rarity: "Especial", unreleased: true, season: "C8T1" },
 
-    { id: "commando_basic", name: "Guerrilheiro", theme: "Básico", rarity: "Raro", unreleased: false, isNew: true, season: "C8T1" },
+    { id: "commando_basic", name: "Guerrilheiro", theme: "Básico", rarity: "Lendário", unreleased: false, isNew: true, season: "C8T1" },
     { id: "commando_infinite", name: "Guerrilheiro Infinito", theme: "Infinitos", rarity: "Especial", unreleased: false, isNew: true, season: "C8T1" },
+    { id: "commando_frozen", name: "Guerrilheiro Congelado", theme: "Congelado", rarity: "Especial", unreleased: true, season: "C8T1" },
 
-    { id: "drstitch_basic", name: "Médico", theme: "Básico", rarity: "Épico", unreleased: false, isNew: true, season: "C8T1" },
+    { id: "drstitch_basic", name: "Médico", theme: "Básico", rarity: "Raro", unreleased: false, isNew: true, season: "C8T1" },
     { id: "drstitch_infinite", name: "Médico Infinito", theme: "Infinitos", rarity: "Especial", unreleased: false, isNew: true, season: "C8T1" },
+    { id: "drstitch_frozen", name: "Médico Congelado", theme: "Congelado", rarity: "Especial", unreleased: true, season: "C8T1" },
 
-    { id: "durr_basic", name: "Durrby Burger", theme: "Básico", rarity: "Épico", unreleased: false, isNew: true, season: "C8T1" },
-    { id: "durr_infinite", name: "Durrby Burger Infinito", theme: "Infinitos", rarity: "Especial", unreleased: false, isNew: true, season: "C8T1" },
+    { id: "durr_basic", name: "Durrr", theme: "Básico", rarity: "Lendário", unreleased: false, isNew: true, season: "C8T1" },
+    { id: "durr_infinite", name: "Durrr Infinito", theme: "Infinitos", rarity: "Especial", unreleased: false, isNew: true, season: "C8T1" },
+    { id: "durr_frozen", name: "Durrr Congelado", theme: "Congelado", rarity: "Especial", unreleased: true, season: "C8T1" },
 
-    { id: "fin_basic", name: "Fin", theme: "Básico", rarity: "Raro", unreleased: false, isNew: true, season: "C8T1" },
+    { id: "fin_basic", name: "Fin", theme: "Básico", rarity: "Mítico", unreleased: false, isNew: true, season: "C8T1" },
     { id: "fin_Infinite", name: "Fin Infinito", theme: "Infinitos", rarity: "Especial", unreleased: false, isNew: true, season: "C8T1" },
+    { id: "fin_frozen", name: "Fin Congelado", theme: "Congelado", rarity: "Especial", unreleased: true, season: "C8T1" },
 
-    { id: "knight_basic", name: "Cavaleiro", theme: "Básico", rarity: "Lendário", unreleased: false, isNew: true, season: "C8T1" },
+    { id: "knight_basic", name: "Cavaleiro", theme: "Básico", rarity: "Épico", unreleased: false, isNew: true, season: "C8T1" },
     { id: "knight_infinite", name: "Cavaleiro Infinito", theme: "Infinitos", rarity: "Especial", unreleased: false, isNew: true, season: "C8T1" },
+    { id: "knight_frozen", name: "Cavaleiro Congelado", theme: "Congelado", rarity: "Especial", unreleased: true, season: "C8T1" },
 
     { id: "motorhead_basic", name: "Mecânico", theme: "Básico", rarity: "Raro", unreleased: false, isNew: true, season: "C8T1" },
     { id: "motorhead_infinite", name: "Mecânico Infinito", theme: "Infinitos", rarity: "Especial", unreleased: false, isNew: true, season: "C8T1" },
+    { id: "motorhead_frozen", name: "Mecânico Congelado", theme: "Congelado", rarity: "Especial", unreleased: true, season: "C8T1" },
 
-    { id: "nox_basic", name: "Nox", theme: "Básico", rarity: "Mítico", unreleased: false, isNew: true, season: "C8T1" },
+    { id: "nox_basic", name: "Nox", theme: "Básico", rarity: "Lendário", unreleased: false, isNew: true, season: "C8T1" },
     { id: "nox_infinite", name: "Nox Infinito", theme: "Infinitos", rarity: "Especial", unreleased: false, isNew: true, season: "C8T1" },
     { id: "nox_event_basic", name: "Nox (Sem Tempo)", theme: "Evento", rarity: "Especial", unreleased: false, isNew: true, season: "C8T1" },
+    { id: "nox_frozen", name: "Nox Congelado", theme: "Congelado", rarity: "Especial", unreleased: true, season: "C8T1" },
 
-    { id: "owl_basic", name: "Sabichinho", theme: "Básico", rarity: "Lendário", unreleased: false, isNew: true, season: "C8T1" },
+    { id: "owl_basic", name: "Sabichinho", theme: "Básico", rarity: "Raro", unreleased: false, isNew: true, season: "C8T1" },
     { id: "owl_infinite", name: "Sabichinho Infinito", theme: "Infinitos", rarity: "Especial", unreleased: false, isNew: true, season: "C8T1" },
+    { id: "owl_frozen", name: "Sabichinho Congelado", theme: "Congelado", rarity: "Especial", unreleased: true, season: "C8T1" },
+
+    { id: "pimento_basic", name: "Pimento", theme: "Básico", rarity: "Raro", unreleased: true, season: "C8T1" },
+    { id: "pimento_infinite", name: "Pimento Infinito", theme: "Infinitos", rarity: "Especial", unreleased: true, season: "C8T1" },
+    { id: "pimento_frozen", name: "Pimento Congelado", theme: "Congelado", rarity: "Especial", unreleased: true, season: "C8T1" },
+
+    { id: "pompom_basic", name: "Pompom", theme: "Básico", rarity: "Épico", unreleased: true, season: "C8T1" },
+    { id: "pompom_infinite", name: "Pompom Infinito", theme: "Infinitos", rarity: "Especial", unreleased: true, season: "C8T1" },
+    { id: "pompom_frozen", name: "Pompom Congelado", theme: "Congelado", rarity: "Especial", unreleased: true, season: "C8T1" },
+
+    { id: "nevuxo_basic", name: "Nevuxo", theme: "Básico", rarity: "Lendário", unreleased: true, season: "C8T1" },
+    { id: "nevuxo_infinite", name: "Nevuxo Infinito", theme: "Infinitos", rarity: "Especial", unreleased: true, season: "C8T1" },
+    { id: "nevuxo_frozen", name: "Nevuxo Congelado", theme: "Congelado", rarity: "Especial", unreleased: true, season: "C8T1" },
+
+    { id: "bugado_basic", name: "Bugado", theme: "Básico", rarity: "Mítico", unreleased: true, season: "C8T1" },
+    { id: "bugado_infinite", name: "Bugado Infinito", theme: "Infinitos", rarity: "Especial", unreleased: true, season: "C8T1" },
+    { id: "bugado_frozen", name: "Bugado Congelado", theme: "Congelado", rarity: "Especial", unreleased: true, season: "C8T1" },
 ];
