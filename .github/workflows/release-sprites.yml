@@ -45,6 +45,11 @@ on:
         required: false
         default: false
         type: boolean
+      ignore_release_date:
+        description: 'Ignorar data agendada (releaseDate) dos elementais'
+        required: false
+        default: false
+        type: boolean
       sync_offline_assets:
         description: 'Baixar/atualizar fontes locais e auditar assets offline'
         required: false
@@ -93,6 +98,7 @@ jobs:
           INPUT_ACTION: ${{ inputs.action }}
           INPUT_REQUIRE_ASSET: ${{ inputs.require_asset }}
           INPUT_KEEP_PREVIOUS_NEW: ${{ inputs.keep_previous_new }}
+          INPUT_IGNORE_RELEASE_DATE: ${{ inputs.ignore_release_date }}
           INPUT_SYNC_OFFLINE: ${{ inputs.sync_offline_assets }}
           INPUT_DRY_RUN: ${{ inputs.dry_run }}
         run: |
@@ -103,6 +109,7 @@ jobs:
             echo "action=release" >> "$GITHUB_OUTPUT"
             echo "require_asset=true" >> "$GITHUB_OUTPUT"
             echo "keep_previous_new=false" >> "$GITHUB_OUTPUT"
+            echo "ignore_release_date=false" >> "$GITHUB_OUTPUT"
             echo "sync_offline=true" >> "$GITHUB_OUTPUT"
             echo "dry_run=false" >> "$GITHUB_OUTPUT"
             echo "is_draft=true" >> "$GITHUB_OUTPUT"
@@ -117,6 +124,7 @@ jobs:
             echo "action=${INPUT_ACTION:-release}" >> "$GITHUB_OUTPUT"
             echo "require_asset=${INPUT_REQUIRE_ASSET:-true}" >> "$GITHUB_OUTPUT"
             echo "keep_previous_new=${INPUT_KEEP_PREVIOUS_NEW:-false}" >> "$GITHUB_OUTPUT"
+            echo "ignore_release_date=${INPUT_IGNORE_RELEASE_DATE:-false}" >> "$GITHUB_OUTPUT"
             echo "sync_offline=${INPUT_SYNC_OFFLINE:-true}" >> "$GITHUB_OUTPUT"
             echo "dry_run=${INPUT_DRY_RUN:-false}" >> "$GITHUB_OUTPUT"
             echo "is_draft=false" >> "$GITHUB_OUTPUT"
@@ -137,6 +145,7 @@ jobs:
           ACTION: ${{ steps.params.outputs.action }}
           REQUIRE_ASSET: ${{ steps.params.outputs.require_asset }}
           KEEP_PREVIOUS_NEW: ${{ steps.params.outputs.keep_previous_new }}
+          IGNORE_RELEASE_DATE: ${{ steps.params.outputs.ignore_release_date }}
           DRY_RUN: ${{ steps.params.outputs.dry_run }}
         run: |
           ARGS=(--mode "$MODE" --action "$ACTION")
@@ -151,6 +160,9 @@ jobs:
           fi
           if [ "$KEEP_PREVIOUS_NEW" = "true" ]; then
             ARGS+=(--keep-previous-new)
+          fi
+          if [ "$IGNORE_RELEASE_DATE" = "true" ]; then
+            ARGS+=(--ignore-release-date)
           fi
           if [ "$DRY_RUN" = "true" ]; then
             ARGS+=(--dry-run)
@@ -189,6 +201,7 @@ jobs:
           MARKED_NEW_COUNT: ${{ steps.update.outputs.marked_new_count || '0' }}
           CLEARED_NEW_COUNT: ${{ steps.update.outputs.cleared_new_count || '0' }}
           SKIPPED_IDS: ${{ steps.update.outputs.skipped_ids || '' }}
+          SKIPPED_SCHEDULED_IDS: ${{ steps.update.outputs.skipped_scheduled_ids || '' }}
           FONTS_CHANGED: ${{ steps.offline.outputs.fonts_changed || 'false' }}
           PRECACHE_COUNT: ${{ steps.validate.outputs.precache_count || '0' }}
           PRECACHED_WEBPS: ${{ steps.validate.outputs.precached_webps || '0' }}
@@ -230,6 +243,9 @@ jobs:
             fi
             if [ -n "$SKIPPED_IDS" ]; then
               echo "- **Ignorados sem imagem \`.webp\`:** \`${SKIPPED_IDS//,/\`, \`}\`"
+            fi
+            if [ -n "$SKIPPED_SCHEDULED_IDS" ]; then
+              echo "- **Aguardando \`releaseDate\` futura:** \`${SKIPPED_SCHEDULED_IDS//,/\`, \`}\`"
             fi
             echo "- **Fontes Roboto locais atualizadas:** \`${FONTS_CHANGED}\`"
             echo "- **Pré-cache Workbox (\`dist/sw.js\`):** ${PRECACHE_COUNT} entradas (${PRECACHED_WEBPS} WebPs)"

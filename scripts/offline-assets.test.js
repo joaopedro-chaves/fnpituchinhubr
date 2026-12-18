@@ -136,6 +136,77 @@ describe('Automação de lançamento (scripts/release-sprites.js)', () => {
         });
         expect(withTypoId.notFound).toEqual(['id_inexistente']);
     });
+
+    it('respeita releaseDate agendada, --date e --ignore-release-date', () => {
+        const parsed = parseArgs(['--mode=all-unreleased', '--date=2026-12-22', '--ignore-release-date']);
+        expect(parsed.currentDate).toBe('2026-12-22');
+        expect(parsed.ignoreReleaseDate).toBe(true);
+        expect(() => parseArgs(['--date=2026-02-30'])).toThrow(/Data inválida/);
+
+        const scheduledCatalog = [
+            'export const baseSprites = [',
+            '    { id: "habanero_basic", name: "Pimento", theme: "Básico", rarity: "Raro", unreleased: false, isNew: true, season: "C8T1" },',
+            '    { id: "habanero_frozen", name: "Pimento Congelado", theme: "Congelado", rarity: "Especial", unreleased: true, isNew: true, releaseDate: "2026-12-24", season: "C8T1" },',
+            '];',
+        ].join('\n');
+
+        // Antes da data (22/12): bloqueia liberação e não remove isNew dos atuais
+        const beforeDate = planSpriteReleases(scheduledCatalog, {
+            mode: 'all-unreleased',
+            action: 'release',
+            currentDate: '2026-12-22',
+        });
+        expect(beforeDate.changed).toEqual([]);
+        expect(beforeDate.skippedScheduled).toEqual(['habanero_frozen']);
+        expect(beforeDate.clearedNew).toEqual([]);
+        expect(beforeDate.pendingUnreleasedCount).toBe(1);
+
+        // Na data exata (24/12): libera o sprite agendado e limpa isNew anterior
+        const onDate = planSpriteReleases(scheduledCatalog, {
+            mode: 'all-unreleased',
+            action: 'release',
+            currentDate: '2026-12-24',
+        });
+        expect(onDate.changed).toEqual(['habanero_frozen']);
+        expect(onDate.skippedScheduled).toEqual([]);
+        expect(onDate.markedNew).toEqual(['habanero_frozen']);
+        expect(onDate.clearedNew).toEqual(['habanero_basic']);
+        expect(onDate.pendingUnreleasedCount).toBe(0);
+
+        // Com override manual (--ignore-release-date)
+        const forced = planSpriteReleases(scheduledCatalog, {
+            mode: 'all-unreleased',
+            action: 'release',
+            currentDate: '2026-12-22',
+            ignoreReleaseDate: true,
+        });
+        expect(forced.changed).toEqual(['habanero_frozen']);
+    });
+
+    it('mantém os 14 elementais *_frozen de sprites-data.js agendados apenas a partir de 2026-12-24', () => {
+        const realCatalog = fs.readFileSync(path.join(ROOT_DIR, 'src/data/sprites-data.js'), 'utf8');
+
+        const dec22 = planSpriteReleases(realCatalog, {
+            mode: 'all-unreleased',
+            action: 'release',
+            requireAsset: true,
+            currentDate: '2026-12-22',
+        });
+        expect(dec22.changed).toEqual([]);
+        expect(dec22.skippedScheduled).toHaveLength(14);
+        expect(dec22.skippedScheduled.every(id => id.endsWith('_frozen'))).toBe(true);
+
+        const dec24 = planSpriteReleases(realCatalog, {
+            mode: 'all-unreleased',
+            action: 'release',
+            requireAsset: true,
+            currentDate: '2026-12-24',
+        });
+        expect(dec24.skippedScheduled).toEqual([]);
+        expect(dec24.skippedMissingAsset).toEqual([]);
+        expect(dec24.changed).toHaveLength(14);
+        expect(dec24.changed.every(id => id.endsWith('_frozen'))).toBe(true);
+    });
 });
 
 describe('Assets offline e integridade do repositório (scripts/download-offline-assets.js)', () => {

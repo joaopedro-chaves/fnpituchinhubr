@@ -25,6 +25,56 @@ const DEFAULT_SPRITES_DIR = path.join(ROOT_DIR, 'sprites');
 
 const VALID_ACTIONS = new Set(['release', 'unrelease']);
 const VALID_MODES = new Set(['ids', 'all-unreleased', 'season', 'clear-new', 'none']);
+const RELEASE_TIME_ZONE = 'America/Sao_Paulo';
+const DATE_ONLY_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+function isValidCalendarDate(dateStr) {
+    if (!DATE_ONLY_RE.test(dateStr)) return false;
+    const [year, month, day] = dateStr.split('-').map(Number);
+    const parsed = new Date(Date.UTC(year, month - 1, day));
+    return (
+        parsed.getUTCFullYear() === year &&
+        parsed.getUTCMonth() === month - 1 &&
+        parsed.getUTCDate() === day
+    );
+}
+
+export function getCurrentDateInTimeZone(now = new Date(), timeZone = RELEASE_TIME_ZONE) {
+    return new Intl.DateTimeFormat('en-CA', {
+        timeZone,
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+    }).format(now);
+}
+
+export function isScheduledForFuture(
+    releaseDate,
+    { now = new Date(), currentDate = '', timeZone = RELEASE_TIME_ZONE } = {}
+) {
+    const normalized = typeof releaseDate === 'string' ? releaseDate.trim() : '';
+    if (!normalized) return false;
+
+    if (DATE_ONLY_RE.test(normalized)) {
+        if (!isValidCalendarDate(normalized)) {
+            throw new Error(`releaseDate inválida: "${normalized}". Use o formato YYYY-MM-DD.`);
+        }
+        const referenceDate = currentDate || getCurrentDateInTimeZone(now, timeZone);
+        if (!isValidCalendarDate(referenceDate)) {
+            throw new Error(`Data de referência inválida: "${referenceDate}". Use o formato YYYY-MM-DD.`);
+        }
+        return normalized > referenceDate;
+    }
+
+    const releaseMs = Date.parse(normalized);
+    if (Number.isNaN(releaseMs)) {
+        throw new Error(`releaseDate inválida: "${normalized}".`);
+    }
+    const referenceMs = currentDate
+        ? Date.parse(`${currentDate}T23:59:59.999Z`)
+        : now.getTime();
+    return releaseMs > referenceMs;
+}
 
 export function parseArgs(argv) {
     const args = {
@@ -35,6 +85,8 @@ export function parseArgs(argv) {
         requireAsset: false,
         markNew: /** @type {boolean | undefined} */ (undefined),
         keepPreviousNew: false,
+        ignoreReleaseDate: false,
+        currentDate: '',
         dryRun: false,
         dataFile: DEFAULT_DATA_FILE,
         spritesDir: DEFAULT_SPRITES_DIR,
@@ -79,6 +131,14 @@ export function parseArgs(argv) {
             args.keepPreviousNew = false;
             continue;
         }
+        if (raw === '--ignore-release-date') {
+            args.ignoreReleaseDate = true;
+            continue;
+        }
+        if (raw === '--no-ignore-release-date') {
+            args.ignoreReleaseDate = false;
+            continue;
+        }
         if (raw === '--dry-run') {
             args.dryRun = true;
             continue;
@@ -91,7 +151,13 @@ export function parseArgs(argv) {
         else if (key === '--ids') args.ids = val;
         else if (key === '--season') args.season = val.trim();
         else if (key === '--action') args.action = val;
-        else if (key === '--data-file') args.dataFile = path.resolve(val);
+        else if (key === '--date') {
+            const trimmed = val.trim();
+            if (!isValidCalendarDate(trimmed)) {
+                throw new Error(`Data inválida em --date: "${val}". Use YYYY-MM-DD.`);
+            }
+            args.currentDate = trimmed;
+        } else if (key === '--data-file') args.dataFile = path.resolve(val);
         else if (key === '--sprites-dir') args.spritesDir = path.resolve(val);
         else {
             throw new Error(`Argumento desconhecido: ${raw}`);
@@ -145,12 +211,14 @@ export function extractSpriteLineInfo(line) {
 
     const seasonMatch = line.match(/\bseason\s*:\s*["']([^"']+)["']/);
     const isNewMatch = line.match(/\bisNew\s*:\s*(true|false)/);
+    const releaseDateMatch = line.match(/\breleaseDate\s*:\s*["']([^"']+)["']/);
     return {
         primaryId: lineIds[0],
         lineIds,
         current: currentMatch[1],
         isNew: isNewMatch ? isNewMatch[1] === 'true' : false,
         hasIsNewProp: Boolean(isNewMatch),
+        releaseDate: releaseDateMatch ? releaseDateMatch[1].trim() : '',
         season: seasonMatch ? seasonMatch[1] : '',
     };
 }
@@ -192,6 +260,10 @@ export function planSpriteReleases(sourceText, options = {}) {
         requireAsset = false,
         markNew = action === 'release',
         keepPreviousNew = false,
+        ignoreReleaseDate = false,
+        currentDate = '',
+        now = new Date(),
+        timeZone = RELEASE_TIME_ZONE,
         spritesDir = DEFAULT_SPRITES_DIR,
         hasAssetFn = id => defaultHasAsset(id, spritesDir),
     } = options;
@@ -221,6 +293,8 @@ export function planSpriteReleases(sourceText, options = {}) {
     const changed = [];
     const unchanged = [];
     const skippedMissingAsset = [];
+    const skippedScheduled = [];
+    const skippedScheduledDetails = [];
     const markedNew = [];
     const clearedNew = [];
     const duplicateIdWarnings = [];
@@ -265,6 +339,17 @@ export function planSpriteReleases(sourceText, options = {}) {
         if (info.current === targetValue) {
             unchanged.push(info.primaryId);
             return { line, info, nextLine: line, selected: true, didChangeUnreleased: false };
+        }
+
+        if (
+            action === 'release' &&
+            !ignoreReleaseDate &&
+            info.releaseDate &&
+            isScheduledForFuture(info.releaseDate, { now, currentDate, timeZone })
+        ) {
+            skippedScheduled.push(info.primaryId);
+            skippedScheduledDetails.push({ id: info.primaryId, releaseDate: info.releaseDate });
+            return { line, info, nextLine: line, selected: false, didChangeUnreleased: false };
         }
 
         if (action === 'release' && requireAsset && !hasAssetFn(info.primaryId)) {
@@ -337,6 +422,8 @@ export function planSpriteReleases(sourceText, options = {}) {
         changed,
         unchanged,
         skippedMissingAsset,
+        skippedScheduled,
+        skippedScheduledDetails,
         markedNew,
         clearedNew,
         notFound,
@@ -349,7 +436,7 @@ function main() {
     const args = parseArgs(process.argv.slice(2));
     if (args.help) {
         console.log(
-            'Uso: node scripts/release-sprites.js [--mode ids|all-unreleased|season|clear-new|none] [--ids "id1,id2,prefix_*"] [--season C7T5] [--action release|unrelease] [--require-asset] [--keep-previous-new] [--no-mark-new] [--dry-run]'
+            'Uso: node scripts/release-sprites.js [--mode ids|all-unreleased|season|clear-new|none] [--ids "id1,id2,prefix_*"] [--season C7T5] [--action release|unrelease] [--require-asset] [--keep-previous-new] [--no-mark-new] [--date YYYY-MM-DD] [--ignore-release-date] [--dry-run]'
         );
         process.exit(0);
     }
@@ -380,6 +467,11 @@ function main() {
             `Ignorados sem .webp (${result.skippedMissingAsset.length}): ${result.skippedMissingAsset.join(', ')}`
         );
     }
+    if (result.skippedScheduledDetails.length) {
+        console.log(
+            `Aguardando releaseDate (${result.skippedScheduledDetails.length}): ${result.skippedScheduledDetails.map(item => `${item.id} (${item.releaseDate})`).join(', ')}`
+        );
+    }
     if (result.notFound.length) {
         console.log(`Não encontrados (${result.notFound.length}): ${result.notFound.join(', ')}`);
     }
@@ -401,6 +493,9 @@ function main() {
         result.skippedMissingAsset.length
             ? `### ⚠️ Ignorados sem arquivo \`.webp\` (${result.skippedMissingAsset.length})\n${result.skippedMissingAsset.map(id => `- \`${id}\``).join('\n')}\n`
             : '',
+        result.skippedScheduledDetails.length
+            ? `### ⏳ Aguardando data de liberação (${result.skippedScheduledDetails.length})\n${result.skippedScheduledDetails.map(item => `- \`${item.id}\` (${item.releaseDate})`).join('\n')}\n`
+            : '',
         result.unchanged.length
             ? `### ⏭️ Sem alteração (${result.unchanged.length})\n${result.unchanged.map(id => `- \`${id}\``).join('\n')}\n`
             : '',
@@ -415,6 +510,8 @@ function main() {
     setOutput('cleared_new_count', String(result.clearedNew.length));
     setOutput('skipped_count', String(result.skippedMissingAsset.length));
     setOutput('skipped_ids', result.skippedMissingAsset.join(','));
+    setOutput('skipped_scheduled_count', String(result.skippedScheduled.length));
+    setOutput('skipped_scheduled_ids', result.skippedScheduled.join(','));
     setOutput('pending_unreleased_count', String(result.pendingUnreleasedCount));
 
     if (result.notFound.length) {
