@@ -298,7 +298,17 @@ a:hover {
    App Shell & Layout
    =================================================== */
 
+.snow-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
 .app {
+    position: relative;
+    z-index: 1;
     max-width: 1400px;
     margin: 0 auto;
     padding: var(--gap-lg);
@@ -309,6 +319,8 @@ a:hover {
    =================================================== */
 
 .banner {
+    position: relative;
+    z-index: 1;
     background: var(--surface-container-high);
     border-bottom: 1px solid var(--primary);
     padding: 12px var(--gap-lg);

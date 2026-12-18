@@ -6,6 +6,7 @@ import { Header } from '../components/Header.jsx';
 import { FilterBar } from '../components/FilterBar.jsx';
 import { SpriteCard } from '../components/SpriteCard.jsx';
 import { ControllerHud } from '../components/ControllerHud.jsx';
+import { SnowBackground } from '../components/SnowBackground.jsx';
 import { toast, copyText } from '../dom-utils.js';
 
 /** @type {typeof import('../view-export.js') | null} */
@@ -387,6 +388,11 @@ export function CatalogPage() {
 
     return (
         <>
+            <SnowBackground
+                lowFidelity={settings.lowFidelity}
+                lightTheme={settings.lightTheme}
+            />
+
             {viewMode && (
                 <div className="banner" id="viewBanner">
                     <span>
