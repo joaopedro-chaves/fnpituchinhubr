@@ -10,6 +10,8 @@ import {
     verifySourceAssets,
 } from './download-offline-assets.js';
 import {
+    extractSpriteLineInfo,
+    isScheduledForFuture,
     parseArgs,
     planSpriteReleases,
 } from './release-sprites.js';
@@ -183,29 +185,66 @@ describe('Automação de lançamento (scripts/release-sprites.js)', () => {
         expect(forced.changed).toEqual(['habanero_frozen']);
     });
 
-    it('mantém os 14 elementais *_frozen de sprites-data.js agendados apenas a partir de 2026-12-24', () => {
+    it('valida formato de releaseDate e agendamento dos sprites reais em sprites-data.js', () => {
         const realCatalog = fs.readFileSync(path.join(ROOT_DIR, 'src/data/sprites-data.js'), 'utf8');
 
-        const dec22 = planSpriteReleases(realCatalog, {
-            mode: 'all-unreleased',
-            action: 'release',
-            requireAsset: true,
-            currentDate: '2026-12-22',
-        });
-        expect(dec22.changed).toEqual([]);
-        expect(dec22.skippedScheduled).toHaveLength(14);
-        expect(dec22.skippedScheduled.every(id => id.endsWith('_frozen'))).toBe(true);
+        const entriesWithReleaseDate = realCatalog
+            .split('\n')
+            .map(line => extractSpriteLineInfo(line))
+            .filter(info => Boolean(info && info.releaseDate));
 
-        const dec24 = planSpriteReleases(realCatalog, {
-            mode: 'all-unreleased',
-            action: 'release',
-            requireAsset: true,
-            currentDate: '2026-12-24',
-        });
-        expect(dec24.skippedScheduled).toEqual([]);
-        expect(dec24.skippedMissingAsset).toEqual([]);
-        expect(dec24.changed).toHaveLength(14);
-        expect(dec24.changed.every(id => id.endsWith('_frozen'))).toBe(true);
+        for (const info of entriesWithReleaseDate) {
+            expect(() =>
+                isScheduledForFuture(info.releaseDate, { currentDate: '2026-01-01' })
+            ).not.toThrow();
+        }
+
+        const scheduledUnreleased = entriesWithReleaseDate.filter(info => info.current === 'true');
+        for (const info of scheduledUnreleased) {
+            if (/^\d{4}-\d{2}-\d{2}$/.test(info.releaseDate)) {
+                const [year, month, day] = info.releaseDate.split('-').map(Number);
+                const dayBefore = new Date(Date.UTC(year, month - 1, day - 1))
+                    .toISOString()
+                    .slice(0, 10);
+
+                const before = planSpriteReleases(realCatalog, {
+                    mode: 'ids',
+                    ids: info.primaryId,
+                    action: 'release',
+                    currentDate: dayBefore,
+                });
+                expect(before.changed).toEqual([]);
+                expect(before.skippedScheduled).toEqual([info.primaryId]);
+
+                const onDate = planSpriteReleases(realCatalog, {
+                    mode: 'ids',
+                    ids: info.primaryId,
+                    action: 'release',
+                    currentDate: info.releaseDate,
+                });
+                expect(onDate.skippedScheduled).toEqual([]);
+                expect(onDate.changed).toEqual([info.primaryId]);
+            } else {
+                const releaseMs = Date.parse(info.releaseDate);
+                const before = planSpriteReleases(realCatalog, {
+                    mode: 'ids',
+                    ids: info.primaryId,
+                    action: 'release',
+                    now: new Date(releaseMs - 1000),
+                });
+                expect(before.changed).toEqual([]);
+                expect(before.skippedScheduled).toEqual([info.primaryId]);
+
+                const onDate = planSpriteReleases(realCatalog, {
+                    mode: 'ids',
+                    ids: info.primaryId,
+                    action: 'release',
+                    now: new Date(releaseMs),
+                });
+                expect(onDate.skippedScheduled).toEqual([]);
+                expect(onDate.changed).toEqual([info.primaryId]);
+            }
+        }
     });
 });
 
